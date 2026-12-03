@@ -4710,11 +4710,19 @@ textarea.latex-editor.optional{min-height:170px}.preview{min-height:72px;padding
 <nav class="navbar bg-body-tertiary border-bottom mb-4"><div class="container">
 <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">MathBank</a>
 <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-primary" href="{{ url_for('index') }}">高中题库</a><a class="btn btn-outline-primary" href="{{ url_for('university_bank') }}">大学题库</a><a class="btn btn-outline-success" href="{{ url_for('lessons') }}">教案</a><a class="btn btn-outline-dark" href="{{ url_for('random_paper') }}">随机组卷</a><a class="btn btn-outline-primary" href="{{ url_for('selection') }}">已选 <span id="selection-count" class="badge text-bg-primary">{{ session.get('selection',[])|length }}</span></a><a class="btn btn-outline-secondary" href="{{ url_for('settings_page') }}">分类 / Tag</a><a class="btn btn-primary" href="{{ url_for('problem_new') }}">新建题目</a></div>
+{% if mathbank_runtime_enabled %}<form method="post" action="{{url_for('mathbank_exit')}}" class="ms-2" onsubmit="prepareMathbankExit(event);return false"><input type="hidden" name="token" value="{{mathbank_exit_token}}"><button class="btn btn-outline-danger" type="submit">保存并退出</button></form>{% endif %}
 </div></nav>
 <main class="container pb-5">
 {% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="alert alert-{{cat}}">{{msg}}</div>{% endfor %}{% endwith %}
 {% block content %}{% endblock %}</main>
 <script>
+async function prepareMathbankExit(event){
+  event.preventDefault();const form=event.currentTarget,button=form.querySelector('button');
+  const message=window.mathbankPrepareExit?'保存当前教案并退出 MathBank？':'请先保存页面上的编辑。现在退出并同步已保存的内容？';
+  if(!confirm(message))return;button.disabled=true;
+  try{if(window.mathbankPrepareExit&&!await window.mathbankPrepareExit()){alert('保存未成功，程序仍然保持运行，请重试。');return}form.submit()}
+  catch(error){alert('保存未完成：'+error.message)}finally{button.disabled=false}
+}
 async function toggleSelection(id,btn){const fd=new FormData();const r=await fetch(`/selection/${id}/toggle`,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'},body:fd});if(!r.ok)return;const d=await r.json();btn.className=d.selected?'btn btn-primary':'btn btn-outline-primary';btn.textContent=d.selected?'已选择':'选择';document.getElementById('selection-count').textContent=d.count}
 
 const LESSON_STATEMENT_ENVIRONMENTS={{lesson_statement_environments|tojson}};
@@ -6236,7 +6244,8 @@ function updateLessonPreviewPageLabel(){const label=document.getElementById('les
 lessonPreviewScroll.addEventListener('scroll',updateLessonPreviewPageLabel,{passive:true});
 function setSaveState(state,text){saveDot.className='save-dot '+state;saveStatus.textContent=text}
 function lessonPayload(){const payload={title:titleInput.value,content_latex:editor.value,content_format:document.getElementById('inputFormat').value};lessonNameInputs.forEach(input=>payload[input.name]=input.value);return payload}
-async function saveNow(){const version=++saveVersion;setSaveState('saving','保存中…');try{const r=await fetch({{url_for('lesson_save',lesson_id=lesson.id)|tojson}},{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lessonPayload())});if(!r.ok)throw new Error();if(version===saveVersion)setSaveState('','已自动保存');return true}catch(e){setSaveState('error','保存失败');return false}}
+let lessonSaveQueue=Promise.resolve(true);
+function saveNow(){const version=++saveVersion,payload=lessonPayload();setSaveState('saving','保存中…');const save=async()=>{try{const r=await fetch({{url_for('lesson_save',lesson_id=lesson.id)|tojson}},{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw new Error();if(version===saveVersion)setSaveState('','已自动保存');return true}catch(e){if(version===saveVersion)setSaveState('error','保存失败');return false}};lessonSaveQueue=lessonSaveQueue.then(save,save);return lessonSaveQueue}
 function scheduleSave(){setSaveState('saving','等待保存…');clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,650)}
 function setLessonPreviewStatus(message,error=false){let status=preview.querySelector('.pdf-preview-status');if(!message){status?.remove();return}if(!status){status=document.createElement('div');preview.appendChild(status)}status.className='pdf-preview-status'+(error?' error':'');status.textContent=message}
 function escapeMarkdownHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
@@ -6478,6 +6487,7 @@ document.getElementById('checkLatex').onclick=async()=>{const box=document.getEl
 document.getElementById('lessonMode').addEventListener('change',renderPreview);
 document.getElementById('inputFormat').addEventListener('change',updateInputFormat);
 const lessonExportUrls={pdf:{{url_for('lesson_export_pdf',lesson_id=lesson.id)|tojson}},tex:{{url_for('lesson_export_tex',lesson_id=lesson.id)|tojson}}{% if lesson.book_path %},bundle:{{url_for('lesson_export_bundle',lesson_id=lesson.id)|tojson}}{% endif %}};
+window.mathbankPrepareExit=async()=>{clearTimeout(saveTimer);saveTimer=null;if(!await saveNow())return false;if(window.flushBookPage&&!await window.flushBookPage())return false;return true};
 document.getElementById('lessonExport').onclick=async()=>{clearTimeout(saveTimer);if(!await saveNow())return;const teacher=document.getElementById('lessonMode').value==='teacher',kind=document.getElementById('lessonExportType').value,url=lessonExportUrls[kind]||lessonExportUrls.pdf;window.location.href=url+(teacher?'?teacher=1':'?teacher=0')};
 document.querySelectorAll('.book-document-form').forEach(form=>form.addEventListener('submit',async event=>{event.preventDefault();if(form.dataset.confirm&&!confirm(form.dataset.confirm))return;const files=form.querySelector('input[type="file"]')?.files;if(files&&[...files].reduce((total,file)=>total+file.size,0)>100*1024*1024-65536){alert('本次文件合计过大，请分批导入（每批小于 100 MB）。');return}clearTimeout(saveTimer);if(await saveNow()){if(window.flushBookPage&&!await window.flushBookPage()){setSaveState('error','页码保存失败，请重试');return}form.submit()}}));
 window.addEventListener('beforeunload',()=>{if(saveTimer)navigator.sendBeacon?.({{url_for('lesson_save',lesson_id=lesson.id)|tojson}},new Blob([JSON.stringify(lessonPayload())],{type:'application/json'}))});
@@ -6559,4 +6569,5 @@ app.jinja_loader = DictLoader(
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    from mathbank_runtime import run_mathbank
+    run_mathbank(app)

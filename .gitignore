@@ -1,0 +1,25 @@
+# Machine-specific environment and explicit local sync opt-in
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.DS_Store
+.env
+.env.*
+.mathbank-sync.json
+.mathbank-sync.json.tmp
+.mathbank-local/
+.mathbank-tools/
+
+# Old copies and temporary SQLite state (keep the live database and uploads)
+Math_Bank.backup*.py
+Math_Bank.before*.py
+app_latest_v29_offline_fixed.py
+mathbank.backup*.sqlite3
+mathbank.before*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.log

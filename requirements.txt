@@ -1,1 +1,4 @@
+# Python dependencies. Automatic setup: python3 install_mathbank.py
 Flask>=3.0,<4.0
+# XeLaTeX and TeX packages are installed separately by install_mathbank.py.
+# The TeX Live package list is in tex-requirements.txt; pip does not install it.

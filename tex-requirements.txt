@@ -1,0 +1,21 @@
+# TeX Live / TinyTeX package names, installed by install_mathbank.py using tlmgr.
+# This file is not a pip requirements file.
+xetex
+ctex
+xecjk
+fontspec
+fandol
+geometry
+amsmath
+amsfonts
+mathtools
+graphics
+xcolor
+pgfplots
+tcolorbox
+enumitem
+ulem
+amscls
+booktabs
+tools
+hyperref
