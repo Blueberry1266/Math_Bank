@@ -1637,6 +1637,17 @@ def _latex_shared_preamble():
   \par\vspace{\answerlinegap}%
 }
 
+\newcount\mathbankanswerlinecount
+\newcommand{\AnswerLines}[1]{%
+  \par\begingroup
+  \mathbankanswerlinecount=#1\relax
+  \loop\ifnum\mathbankanswerlinecount>0
+    \AnswerRule
+    \advance\mathbankanswerlinecount by -1
+  \repeat
+  \endgroup
+}
+
 \newcommand{\FillAnswerPage}{%
   \par
   \vbox to 0pt{}\nointerlineskip
@@ -4697,6 +4708,7 @@ textarea.latex-editor.optional{min-height:170px}.preview{min-height:72px;padding
 .latex-enumerate.lower-roman{list-style-type:lower-roman}.latex-enumerate.upper-roman{list-style-type:upper-roman}.latex-enumerate.lower-alpha{list-style-type:lower-alpha}.latex-enumerate.upper-alpha{list-style-type:upper-alpha}.latex-enumerate.decimal{list-style-type:decimal}.latex-enumerate.paren{list-style:none;counter-reset:latexitem var(--latex-start,0);padding-left:2rem}.latex-enumerate.paren>li{counter-increment:latexitem;position:relative}.latex-enumerate.lower-roman.paren>li::before{content:"(" counter(latexitem,lower-roman) ")";position:absolute;left:-2rem}.latex-enumerate.upper-roman.paren>li::before{content:"(" counter(latexitem,upper-roman) ")";position:absolute;left:-2rem}.latex-enumerate.lower-alpha.paren>li::before{content:"(" counter(latexitem,lower-alpha) ")";position:absolute;left:-2rem}.latex-enumerate.upper-alpha.paren>li::before{content:"(" counter(latexitem,upper-alpha) ")";position:absolute;left:-2rem}.latex-centerline{text-align:center;margin:.35rem 0}.latex-itemize{list-style-type:disc}
 .imgthumb{width:90px;height:68px;object-fit:cover;border-radius:8px;border:1px solid #ddd}.sticky{position:sticky;top:1rem}.editor-sidebar{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}.required-star{color:#b42318;margin-left:.15rem}.status-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}.section-label{font-size:.78rem;letter-spacing:.02em;color:#6c757d;text-transform:uppercase}.foldbox{background:#fff;border:1px solid #e1e5ea;border-radius:14px;margin-bottom:1rem;overflow:hidden}.foldbox>summary{cursor:pointer;list-style:none;padding:1rem;font-weight:600;display:flex;align-items:center;justify-content:space-between}.foldbox>summary::-webkit-details-marker{display:none}.foldbox>summary::after{content:'展开';font-size:.82rem;font-weight:400;color:#6c757d}.foldbox[open]>summary::after{content:'收起'}.foldbox-body{border-top:1px solid #e9ecef;padding:1rem}
 .lesson-shell{max-width:1800px}.lesson-workspace{display:grid;grid-template-columns:minmax(260px,1fr) 10px minmax(260px,1fr) 10px minmax(260px,1fr);align-items:stretch}.lesson-workspace-pane{min-width:0}.lesson-pane{height:calc(100vh - 150px);min-height:620px}.lesson-resizer{position:relative;cursor:col-resize;touch-action:none}.lesson-resizer::after{content:'';position:absolute;top:0;bottom:0;left:4px;width:2px;border-radius:2px;background:#cbd3dc;transition:background .15s,width .15s,left .15s}.lesson-resizer:hover::after,.lesson-resizer:focus-visible::after,body.lesson-resizing .lesson-resizer::after{left:3px;width:4px;background:#0d6efd}.lesson-resizer:focus-visible{outline:0}.lesson-scroll{height:100%;overflow:auto}.lesson-editor{height:100%;resize:none;border:0;border-radius:0;padding:1rem;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;outline:none}.lesson-editor:focus{box-shadow:inset 0 0 0 2px rgba(13,110,253,.2)}.lesson-preview{background:#fff;min-height:100%;padding:2.2rem;line-height:1.8;position:relative}.lesson-preview.pdf-preview{height:auto;min-height:100%;padding:0;background:#dfe3e8}.lesson-pdf-pages{display:grid;gap:16px;padding:16px;justify-items:center;min-width:max-content}.lesson-pdf-page{display:block;width:auto;height:auto;max-width:none;background:#fff;box-shadow:0 2px 10px rgba(20,33,50,.2)}.lesson-toolbar{background:#f8f9fa;border-bottom:1px solid #e1e5ea;padding:.55rem;display:flex;gap:.35rem}.lesson-toolbar-compact{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.lesson-toolbar-compact>.btn{flex:0 0 auto}.lesson-toolbar-select{flex:0 0 155px;min-width:155px}.lesson-export-controls{display:flex;gap:.4rem;flex-wrap:nowrap}.lesson-page-tail{height:20vh;min-height:120px}.bank-card{border:1px solid #e1e5ea;border-radius:10px;padding:.75rem;background:#fff}.bank-card .latex{max-height:150px;overflow:auto;font-size:.92rem}.save-dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#198754}.save-dot.saving{background:#ffc107}.save-dot.error{background:#dc3545}.pdf-zoom-input{width:74px}
+.lesson-preview-pane{display:flex;flex-direction:column}.lesson-preview-toolbar{flex-shrink:0}.lesson-preview-viewport{position:relative;flex:1;min-height:0}.lesson-preview-status{max-height:calc(100% - 1.3rem);overflow:auto;overflow-wrap:anywhere}
 .lesson-workspace .lesson-pane{height:calc(120vh - 150px)}
 .lesson-workspace .lesson-pdf-page{max-width:none;cursor:text}
 .lesson-side-tabs{display:flex;gap:.35rem;padding:.55rem;background:#f8f9fa;border-bottom:1px solid #e1e5ea}.lesson-side-view{min-height:0;flex:1}.book-stage{min-height:0;flex:1;overflow:auto;background:#dfe3e8;padding:14px;text-align:center}.book-stage canvas{display:block;max-width:none;margin:0 auto;background:#fff;box-shadow:0 2px 10px rgba(20,33,50,.2)}.book-empty{margin:auto;padding:2rem;max-width:420px}.book-toolbar{padding:.55rem;border-top:1px solid #e1e5ea;background:#f8f9fa}.book-name{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4713,6 +4725,7 @@ textarea.latex-editor.optional{min-height:170px}.preview{min-height:72px;padding
 {% if mathbank_runtime_enabled %}<form method="post" action="{{url_for('mathbank_exit')}}" class="ms-2" onsubmit="prepareMathbankExit(event);return false"><input type="hidden" name="token" value="{{mathbank_exit_token}}"><button class="btn btn-outline-danger" type="submit">保存并退出</button></form>{% endif %}
 </div></nav>
 <main class="container pb-5">
+{% if mathbank_reload_error %}<div class="alert alert-warning" role="alert" style="white-space:pre-wrap">{{mathbank_reload_error}}</div>{% endif %}
 {% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="alert alert-{{cat}}">{{msg}}</div>{% endfor %}{% endwith %}
 {% block content %}{% endblock %}</main>
 <script>
@@ -4747,6 +4760,7 @@ const LATEX_COMPLETIONS=[
   {key:'textcolor',label:'\\textcolor{}{}',help:'彩色文字',snippet:'\\textcolor{red}{__CURSOR__}'},
   {key:'boxed',label:'\\boxed{}',help:'给公式加方框',snippet:'\\boxed{__CURSOR__}'},
   {key:'ans',label:'\\ans{}',help:'教师版红色答案',snippet:'\\ans{__CURSOR__}'},
+  {key:'AnswerLines',label:'\\AnswerLines{行数}',help:'指定条数的灰色答题横线',snippet:'\\AnswerLines{__CURSOR__}'},
   {key:'qmarks',label:'\\qmarks{}',help:'右侧显示分值',snippet:'\\qmarks{__CURSOR__}'},
   {key:'section',label:'\\section{}',help:'章节标题',snippet:'\\section{__CURSOR__}'},
   {key:'subsection',label:'\\subsection{}',help:'小节标题',snippet:'\\subsection{__CURSOR__}'},
@@ -5177,7 +5191,9 @@ function attachLatexAutocomplete(el){
     if(e.key==='('&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
       e.preventDefault();close();
       const start=el.selectionStart,end=el.selectionEnd,selected=el.value.slice(start,end);
-      el.setRangeText('('+selected+')',start,end,'end');
+      const before=el.value.slice(0,start);
+      const pair=LATEX_AUTO_PAIRS.find(x=>x.open.endsWith(e.key)&&before.endsWith(x.open.slice(0,-1)));
+      el.setRangeText('('+selected+pair.close,start,end,'end');
       el.setSelectionRange(start+1+selected.length,start+1+selected.length);
       notifyEditorChange();return;
     }
@@ -6119,7 +6135,7 @@ LESSON_EDITOR = r'''{% extends "base.html" %}{% block title %}{{lesson.title}} �
       <select class="form-select form-select-sm lesson-toolbar-select" id="lessonExtraTool" aria-label="更多插入工具">
         <option value="">更多工具…</option>
         <optgroup label="定理环境">{% for statement in lesson_statement_environments %}<option value="statement-{{statement.name}}">{{statement.label}}</option>{% endfor %}</optgroup>
-        <optgroup label="格式"><option value="italic">斜体</option><option value="underline">下划线</option><option value="align">Align</option><option value="enumerate">编号列表</option><option value="itemize">项目列表</option></optgroup>
+        <optgroup label="格式"><option value="italic">斜体</option><option value="underline">下划线</option><option value="answerlines">答题横线（行数）</option><option value="align">Align</option><option value="enumerate">编号列表</option><option value="itemize">项目列表</option></optgroup>
         <optgroup label="文档"><option value="statementref">引用定理 / 命题</option><option value="figure">图片</option><option value="table">表格</option><option value="contents">目录</option><option value="newpage">新页</option></optgroup>
       </select>
       <button class="btn btn-sm btn-outline-primary text-nowrap" id="insertExtraTool" type="button">插入</button>
@@ -6127,7 +6143,13 @@ LESSON_EDITOR = r'''{% extends "base.html" %}{% block title %}{{lesson.title}} �
     <textarea id="lessonEditor" class="lesson-editor flex-grow-1" spellcheck="false">{{lesson.content_latex}}</textarea>
   </div></section>
   <div class="lesson-resizer" data-divider="0" role="separator" aria-orientation="vertical" aria-label="调整代码与预览宽度" tabindex="0" title="左右拖动；双击恢复等宽"></div>
-  <section class="lesson-workspace-pane"><div class="cardx p-0 overflow-hidden lesson-pane"><div class="px-3 py-2 bg-light border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2"><strong>笔记预览</strong><div class="d-flex align-items-center gap-2"><div class="input-group input-group-sm flex-nowrap" id="lessonZoomControls" style="width:auto"><button class="btn btn-outline-secondary" id="lessonPreviewZoomOut" type="button" aria-label="缩小笔记预览">−</button><input class="form-control text-center pdf-zoom-input" id="lessonPreviewZoom" type="number" min="10" max="500" step="any" value="100" aria-label="笔记预览缩放百分比"><span class="input-group-text">%</span><button class="btn btn-outline-secondary" id="lessonPreviewZoomIn" type="button" aria-label="放大笔记预览">＋</button></div><span class="small text-secondary text-nowrap" id="lessonPreviewFormat"><span id="lessonPreviewPage">第 1 页</span> · XeLaTeX</span></div></div><div class="lesson-scroll"><article id="lessonPreview" class="lesson-preview pdf-preview"><div class="pdf-preview-status">正在生成精确 PDF 预览…</div></article></div></div></section>
+  <section class="lesson-workspace-pane"><div class="cardx p-0 overflow-hidden lesson-pane lesson-preview-pane">
+    <div class="lesson-preview-toolbar px-3 py-2 bg-light border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2"><strong>笔记预览</strong><div class="d-flex align-items-center gap-2"><div class="input-group input-group-sm flex-nowrap" id="lessonZoomControls" style="width:auto"><button class="btn btn-outline-secondary" id="lessonPreviewZoomOut" type="button" aria-label="缩小笔记预览">−</button><input class="form-control text-center pdf-zoom-input" id="lessonPreviewZoom" type="number" min="10" max="500" step="any" value="100" aria-label="笔记预览缩放百分比"><span class="input-group-text">%</span><button class="btn btn-outline-secondary" id="lessonPreviewZoomIn" type="button" aria-label="放大笔记预览">＋</button></div><span class="small text-secondary text-nowrap" id="lessonPreviewFormat"><span id="lessonPreviewPage">第 1 页</span> · XeLaTeX</span></div></div>
+    <div class="lesson-preview-viewport">
+      <div class="lesson-scroll"><article id="lessonPreview" class="lesson-preview pdf-preview"></article></div>
+      <div id="lessonPreviewStatus" class="pdf-preview-status lesson-preview-status" role="status" aria-live="polite" aria-atomic="true">正在生成精确 PDF 预览…</div>
+    </div>
+  </div></section>
   <div class="lesson-resizer" data-divider="1" role="separator" aria-orientation="vertical" aria-label="调整预览与书本宽度" tabindex="0" title="左右拖动；双击恢复等宽"></div>
   <aside class="lesson-workspace-pane"><div class="cardx p-0 overflow-hidden lesson-pane d-flex flex-column">
     <div class="lesson-side-tabs"><button class="btn btn-sm btn-dark side-tab" type="button" data-view="book">书籍 PDF</button><button class="btn btn-sm btn-light border side-tab" type="button" data-view="bank">题库 <span class="badge text-bg-light border" id="bankCount">0</span></button></div>
@@ -6159,6 +6181,7 @@ const editor=document.getElementById('lessonEditor'), titleInput=document.getEle
 const preview=document.getElementById('lessonPreview'), saveDot=document.getElementById('saveDot'), saveStatus=document.getElementById('saveStatus');
 const lessonPreviewPageLabel=document.getElementById('lessonPreviewPage');
 const lessonPreviewScroll=preview.closest('.lesson-scroll');lessonPreviewScroll.style.overflowAnchor='none';
+const lessonPreviewStatus=document.getElementById('lessonPreviewStatus');
 const lessonPreviewZoom=document.getElementById('lessonPreviewZoom');
 const lessonNameInputs=[...document.querySelectorAll('.lesson-name-input')];
 let saveTimer=null, previewTimer=null, bankTimer=null, saveVersion=0,previewVersion=0;
@@ -6247,7 +6270,11 @@ function lessonPayload(){const payload={title:titleInput.value,content_latex:edi
 let lessonSaveQueue=Promise.resolve(true);
 function saveNow(){const version=++saveVersion,payload=lessonPayload();setSaveState('saving','保存中…');const save=async()=>{try{const r=await fetch({{url_for('lesson_save',lesson_id=lesson.id)|tojson}},{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw new Error();if(version===saveVersion)setSaveState('','已自动保存');return true}catch(e){if(version===saveVersion)setSaveState('error','保存失败');return false}};lessonSaveQueue=lessonSaveQueue.then(save,save);return lessonSaveQueue}
 function scheduleSave(){setSaveState('saving','等待保存…');clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,650)}
-function setLessonPreviewStatus(message,error=false){let status=preview.querySelector('.pdf-preview-status');if(!message){status?.remove();return}if(!status){status=document.createElement('div');preview.appendChild(status)}status.className='pdf-preview-status'+(error?' error':'');status.textContent=message}
+function setLessonPreviewStatus(message,error=false){
+  lessonPreviewStatus.className='pdf-preview-status lesson-preview-status'+(error?' error':'');
+  lessonPreviewStatus.textContent=message||'';
+  lessonPreviewStatus.hidden=!message;
+}
 function escapeMarkdownHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function markdownInline(value){
   const math=[];
@@ -6276,7 +6303,7 @@ async function renderMarkdownPreview(){
   try{
     await queueLessonMath(async math=>{
       if(document.getElementById('inputFormat').value!=='markdown')return;
-      previewVersion++;previewPaintVersion++;previewCompiling=false;preview.classList.remove('pdf-preview');
+      previewVersion++;previewPaintVersion++;previewCompiling=false;preview.classList.remove('pdf-preview');setLessonPreviewStatus('');
       const template=document.createElement('template');
       template.innerHTML=renderMarkdown(editor.value)||'<p class="text-secondary">Markdown 预览会显示在这里。</p>';
       const reusable=new Map();
@@ -6328,7 +6355,7 @@ function updateInputFormat(){
     clearTimeout(previewTimer);markdownRenderPending=false;
     const oldBlocks=markdownBlocks.map(block=>block.node);markdownBlocks=[];
     queueLessonMath(math=>math?.typesetClear?.(oldBlocks));
-    preview.style.zoom='1';preview.classList.add('pdf-preview');preview.innerHTML='<div class="pdf-preview-status">正在生成精确 PDF 预览…</div>';document.getElementById('lessonPreviewFormat').innerHTML='<span id="lessonPreviewPage">第 1 页</span> · XeLaTeX';renderPreview();
+    preview.style.zoom='1';preview.classList.add('pdf-preview');preview.innerHTML='';setLessonPreviewStatus('正在生成精确 PDF 预览…');document.getElementById('lessonPreviewFormat').innerHTML='<span id="lessonPreviewPage">第 1 页</span> · XeLaTeX';renderPreview();
   }
   scheduleSave();
 }
@@ -6380,7 +6407,11 @@ async function paintLessonPreviewPdf(data,expectedPreviewVersion){
     pages.appendChild(canvas);
   }
   const pageCount=pdf.numPages;pdf.destroy();
-  preview.querySelector('.pdf-preview-frame')?.remove();preview.querySelector('.lesson-pdf-pages')?.remove();preview.insertBefore(pages,preview.firstChild);
+  const savedPosition=currentLessonPreviewPosition(),previousPages=preview.querySelector('.lesson-pdf-pages');
+  preview.querySelector('.pdf-preview-frame')?.remove();
+  if(previousPages)previousPages.replaceWith(pages);else preview.insertBefore(pages,preview.firstChild);
+  const targetPage=pages.querySelector(`[data-page="${Math.min(savedPosition.page,pageCount)}"]`);
+  if(previousPages&&targetPage)lessonPreviewScroll.scrollTop=targetPage.offsetTop+Math.min(savedPosition.offset,targetPage.offsetHeight-1);
   requestAnimationFrame(updateLessonPreviewPageLabel);
   return true;
 }
@@ -6433,6 +6464,7 @@ const lessonToolSnippets={
   bold:'\\textbf{__CURSOR__}',
   italic:'\\textit{__CURSOR__}',
   underline:'\\underline{__CURSOR__}',
+  answerlines:'\\AnswerLines{__CURSOR__}',
   answer:'\\ans{__CURSOR__}',
   inlineMath:'\\(__CURSOR__\\)',
   displayMath:'\\[\n  __CURSOR__\n\\]',
